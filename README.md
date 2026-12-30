@@ -27,38 +27,35 @@
 <br />
 
 <p align="center">
-  <img src="docs/images/preview-hero.png" alt="BDCA Landing Page — Hero & Interactive Globe" width="100%" />
+  <img src="docs/images/preview-hero.png" alt="BDCA Landing Page — Caesar cipher hero" width="100%" />
 </p>
 
 ---
 
 ## Highlights
 
-- **Zero-framework static architecture:** Built with Astro and strict TypeScript, inlined CSS, system fonts, and zero runtime bloat.
+- **Zero-framework static architecture:** Built with Astro and strict TypeScript, inlined CSS, one self-hosted font subset (30 KB), and one small browser script.
 - **Full bilingual support (`EN` / `ID`):** All pages are pre-rendered in English and Indonesian with canonical URLs, `hreflang` alternates, and JSON-LD structured data.
-- **Progressive WebGL globe:** First paint renders a lightweight responsive WebP poster; the custom WebGL shader (Natural Earth 1:110m coastline texture) loads only on user interaction with automatic pause and context-loss fallback.
-- **Featured community tools:** Dedicated showcase panels for **BDCAHOOT** (Sharing Session multiplayer quiz) and **BDCA Certification** (`cert.bidarcyberarmy.org`), plus direct navbar access.
-- **2026–2027 organizational dashboard:** Five divisions and 13 members rendered with Astro `<Image>` responsive WebP portrait optimization.
+- **Caesar cipher hero:** A wall of giant letters that solves itself into the BDCA name. Visitors can move the key to scramble it again. The solved name is in the static HTML, so it works without JavaScript.
+- **Sharing Session archive:** Five event posters with attendance figures that expand on selection and link to `events.bidarcyberarmy.org`.
+- **Core BDCA on one screen:** Five divisions and all 13 members, with division names and roles in English as on the official posters.
+- **White and navy only:** Two colors plus pale tints of the navy.
 - **Hardened security headers:** Strict Content Security Policy, HSTS, clickjacking protection, and immutable asset caching configured for Cloudflare Pages in `public/_headers`.
 
 ---
 
 ## Visual Preview
 
-### Featured Projects & Portals
-
-Showcases **BDCAHOOT** and **BDCA Certification** with expandable step-by-step guides and direct portal links.
+### BDCAHOOT & Certificates
 
 <p align="center">
-  <img src="docs/images/preview-showcases.png" alt="BDCAHOOT and BDCA Certification showcase panels" width="100%" />
+  <img src="docs/images/preview-showcases.png" alt="BDCAHOOT and Certificates section" width="100%" />
 </p>
 
-### Organizational Structure (2026–2027)
-
-Responsive leadership and division dashboard with optimized WebP portraits and localized roles.
+### Core BDCA (2026–2027)
 
 <p align="center">
-  <img src="docs/images/preview-structure.png" alt="BDCA 2026–2027 Organizational Structure" width="100%" />
+  <img src="docs/images/preview-structure.png" alt="All 13 Core BDCA members" width="100%" />
 </p>
 
 ### Ecosystem Portal & Mobile Bilingual View
@@ -67,7 +64,7 @@ Responsive leadership and division dashboard with optimized WebP portraits and l
   <tr>
     <td width="72%" valign="top">
       <img src="docs/images/preview-ecosystem.png" alt="BDCA Ecosystem Portal" width="100%" />
-      <p align="center"><sub><strong>Ecosystem Page (<code>/ecosystem/</code>)</strong> — Member directory, credential verification, CTFtime, VulnLab, and Discord</sub></p>
+      <p align="center"><sub><strong>Ecosystem Page (<code>/ecosystem/</code>)</strong> — Member directory, credential verification, knowledge base, and VulnLab</sub></p>
     </td>
     <td width="28%" valign="top">
       <img src="docs/images/preview-mobile.png" alt="BDCA Mobile Indonesian View" width="100%" />
@@ -82,15 +79,15 @@ Responsive leadership and division dashboard with optimized WebP portraits and l
 
 | Route (English) | Route (Indonesian) | Content |
 | --- | --- | --- |
-| `/` | `/id/` | Hero, About, Programs, BDCAHOOT, BDCA Certification, 2026–2027 Team Structure, Community CTA |
-| `/ecosystem/` | `/id/ecosystem/` | Member showcase, certification verification, knowledge base, CTFtime, VulnLab, and Discord |
+| `/` | `/id/` | Cipher hero, About, Events, Results, Works (BDCAHOOT and Certificates), Core BDCA, coded message |
+| `/ecosystem/` | `/id/ecosystem/` | Member showcase, certification verification, knowledge base, and VulnLab |
 | `/activities/` | `/id/activities/` | BDCA's national and international CTF competition record |
 
 ---
 
 ## Lighthouse Performance
 
-Verified with **Lighthouse v13.5.0** across all 6 static routes on both **Mobile** and **Desktop** presets with `public/_headers` applied:
+Verified with **Lighthouse v13.9.1** across all 6 static routes on both **Mobile** and **Desktop** presets on a local server that applies the response headers from `vercel.json`:
 
 | Category | Mobile (All 6 Routes) | Desktop (All 6 Routes) |
 | --- | :---: | :---: |
@@ -99,7 +96,7 @@ Verified with **Lighthouse v13.5.0** across all 6 static routes on both **Mobile
 | **Best Practices** | **100** | **100** |
 | **SEO** | **100** | **100** |
 
-> Homepage Core Web Vitals: **LCP** `1.5 s` (mobile) / `0.4 s` (desktop) · **TBT** `0 ms` · **CLS** `0`. See [Lighthouse verification](docs/LIGHTHOUSE_OPTIMIZATION.md) for the full per-route breakdown.
+> Homepage Core Web Vitals: **LCP** `0.7 s` (mobile) / `0.2 s` (desktop) · **TBT** `0–40 ms` · **CLS** `0`. See [Lighthouse verification](docs/LIGHTHOUSE_OPTIMIZATION.md) for the full per-route breakdown.
 
 ---
 
@@ -112,14 +109,14 @@ Verified with **Lighthouse v13.5.0** across all 6 static routes on both **Mobile
 ├── public/
 │   ├── _headers            # Cloudflare Pages CSP, HSTS & immutable cache rules
 │   ├── robots.txt          # Crawl directives & sitemap reference
-│   └── assets/             # Brand logos, hero/Palembang globe WebPs & placeholder silhouette
+│   └── assets/             # Brand logos and the social preview image
 └── src/
-    ├── assets/team/        # 4:5 WebP portrait sources optimized by Astro <Image>
-    ├── components/         # Navbar, Home, Hero, About, Programs, Bdcahoot, Certificates, Structure, etc.
-    ├── data/               # Typed bilingual copy, roster, ecosystem portals & achievements
+    ├── assets/             # Core photos, event posters & the Archivo font subset
+    ├── components/         # Navbar, Hero, Fields, Events, Results, Works, Core, Message, Footer, etc.
+    ├── data/               # Typed bilingual copy, Core roster, events, portals & achievements
     ├── layouts/            # Shared SEO, hreflang, Open Graph & JSON-LD layout
     ├── pages/              # Static catch-all route ([...path].astro)
-    ├── scripts/            # Lazy-loaded WebGL globe renderer (globe.ts)
+    ├── scripts/            # Homepage interactions (home.ts)
     └── styles/             # Design tokens & global styles (global.css)
 ```
 
@@ -146,10 +143,10 @@ npm run preview    # Preview built output from dist/
 | Guide | Description |
 | --- | --- |
 | [Architecture](docs/ARCHITECTURE.md) | Static bilingual routing, source map, and client-side behavior |
-| [Content & Roster Management](docs/DATA_MANAGEMENT.md) | Updating team portraits, showcases, portals, and competition records |
-| [Design & Implementation Decisions](docs/DECISIONS.md) | Cloud palette, WebGL strategy, accessibility, and SEO choices |
+| [Content & Roster Management](docs/DATA_MANAGEMENT.md) | Updating Core photos, events, works, portals, and competition records |
+| [Design & Implementation Decisions](docs/DECISIONS.md) | Palette, cipher hero, accessibility, and SEO choices |
 | [Cloudflare Pages Deployment](docs/DEPLOYMENT_GUIDE.md) | Build settings, Node.js version, domain sync, and post-deploy checks |
-| [Lighthouse Verification](docs/LIGHTHOUSE_OPTIMIZATION.md) | Audit methodology, v13.5.0 benchmark scores, and Core Web Vitals |
+| [Lighthouse Verification](docs/LIGHTHOUSE_OPTIMIZATION.md) | Audit methodology, v13.9.1 benchmark scores, and Core Web Vitals |
 
 ---
 

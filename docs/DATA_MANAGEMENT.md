@@ -2,27 +2,17 @@
 
 All site content lives in TypeScript modules under `src/data/`. Run `npm run check` after edits to verify that both English (`en`) and Indonesian (`id`) fields stay in sync.
 
-## Team roster
+## Core BDCA
 
-Edit `teamGroups` and `rosterPeriod` in `src/data/team.ts`. Place each member in the appropriate group's `members` array with a `name` and `role` (keys must match `rolesInIndonesian`). Array order controls display order.
+Edit `src/data/core.ts`. Each division has its title, tagline, group photo, and members in left-to-right order. Division names, taglines, roles, and member names stay in English exactly as on the official posters; do not translate them. Group photos are background-free WebP files in `src/assets/core/`.
 
-For a portrait, save a WebP image with a 4:5 aspect ratio in `src/assets/team/`, import it in `src/data/team.ts`, and assign it to the member's optional `avatar` field. Astro generates responsive sizes (`144`, `216`, `288`) during build. Omitting `avatar` renders `/assets/team/placeholder.svg`.
+## Sharing Sessions
 
-The 2026–2027 portraits are cropped from the official BDCA announcements:
+Edit `src/data/events.ts`, newest first. Save the poster as WebP in `src/assets/events/`, import it, and add the title, date, attendance, and archive URL. The attendance total in the heading is calculated; the number word ("Five" / "Lima") is in `events.title` in `src/data/copy.ts`, so update it when an event is added.
 
-- [Core Leadership](https://www.instagram.com/bidarcyberarmy/p/DXWttk7gb3q/)
-- [Education & Research](https://www.instagram.com/bidarcyberarmy/p/DXWsm4jgdfI/)
-- [Software Development](https://www.instagram.com/bidarcyberarmy/p/DYR-Pj5TseC/)
-- [Creative & Branding](https://www.instagram.com/bidarcyberarmy/p/DXWsYnmASmj/)
-- [Public Relations](https://www.instagram.com/bidarcyberarmy/p/DXWrRw5gYnd/)
+## Homepage copy
 
-## Navigation & featured showcases
-
-Edit `src/data/copy.ts` to update localized labels and copy across the site:
-
-- **Navbar links:** labels live under `nav` in `src/data/copy.ts`, and destinations (including the external `Certificates` link to `https://cert.bidarcyberarmy.org/`) are configured in `src/components/Navbar.astro`.
-- **BDCAHOOT showcase:** copy lives under `bdcahoot` in `src/data/copy.ts`; layout and GitHub repository URL live in `src/components/Bdcahoot.astro`.
-- **BDCA Certification showcase:** copy lives under `certificates` in `src/data/copy.ts`; layout and portal URL (`https://cert.bidarcyberarmy.org/`) live in `src/components/Certificates.astro`.
+All other homepage text is in `src/data/copy.ts`, in both languages: navigation, hero, fields, results sentence, BDCAHOOT and Certificates, and the coded message. Links to the portals are in `src/data/site.ts`. The ecosystem list stays on `/ecosystem/`, not on the homepage.
 
 ## Ecosystem
 

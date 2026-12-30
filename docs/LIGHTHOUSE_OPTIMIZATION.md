@@ -1,10 +1,10 @@
 # Lighthouse Verification
 
-Build the site with `npm run build` and serve `dist/` through a server that applies the response headers in `public/_headers`. In a clean Chrome profile, run Lighthouse with both the mobile and desktop presets across all 6 routes (`/`, `/ecosystem/`, `/activities/`, and their `/id/` equivalents).
+Build the site with `npm run build` and serve `dist/` through a server that applies the response headers in `vercel.json` or `public/_headers`. In a clean Chrome profile, run Lighthouse with both the mobile and desktop presets across all 6 routes (`/`, `/ecosystem/`, `/activities/`, and their `/id/` equivalents).
 
 ## Latest verified results
 
-Recorded on **Lighthouse v13.5.0** against the production build in `dist/` with `public/_headers` applied:
+Recorded on **Lighthouse v13.9.1** on 2026-12-30 against the production build in `dist/`, served locally with gzip and the `vercel.json` headers. The Vercel Analytics script exists only on Vercel, so it was an empty stub in these runs:
 
 | Preset | Route | Performance | Accessibility | Best Practices | SEO |
 | --- | --- | :---: | :---: | :---: | :---: |
@@ -23,13 +23,13 @@ Recorded on **Lighthouse v13.5.0** against the production build in `dist/` with 
 
 Homepage Core Web Vitals:
 
-- **Mobile (`/` / `/id/`):** FCP `1.3 s` / `1.2 s` · LCP `1.5 s` / `1.6 s` · TBT `0 ms` · CLS `0`
-- **Desktop (`/` / `/id/`):** FCP `0.3 s` · LCP `0.4 s` · TBT `0 ms` · CLS `0`
+- **Mobile (`/` / `/id/`):** LCP `0.7 s` · TBT `40 ms` / `0 ms` · CLS `0`
+- **Desktop (`/` / `/id/`):** LCP `0.2 s` · TBT `0 ms` · CLS `0`
 
 ## Audit pillars
 
-- **Performance:** Inlined CSS, system fonts, responsive WebP images, Astro `<Image>` portrait optimization, and deferred loading of the optional WebGL globe module. Watch LCP, TBT, and CLS after layout or asset edits.
-- **Accessibility:** Single `<h1>` per route, keyboard skip link, 44×44 px touch targets, accessible names, contrast ratios, and `alt` attributes. Test the mobile `<details>` menu and `<details>` step disclosures with keyboard navigation.
+- **Performance:** Inlined CSS, one preloaded 30 KB font subset, responsive lazy-loaded WebP images, and one small script. Watch LCP, TBT, and CLS after layout or asset edits.
+- **Accessibility:** Single `<h1>` per route, keyboard skip link, 44×44 px touch targets, accessible names, contrast ratios, and `alt` attributes. Test the mobile `<details>` menu, cipher slider, fields, and posters with the keyboard.
 - **Best Practices:** Zero console errors, `rel="noopener noreferrer"` on external links, strict CSP, and security headers. Check dependency advisories separately with `npm audit`.
 - **SEO:** Per-page titles and descriptions, canonical URLs, `hreflang` (`en`, `id`, `x-default`), valid JSON-LD structured data, and matching `robots.txt` + `sitemap-index.xml`.
 
