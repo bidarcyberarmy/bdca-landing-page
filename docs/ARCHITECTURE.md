@@ -18,7 +18,7 @@ Astro renders all three pages in both English and Indonesian at build time via a
 | `src/layouts/Layout.astro` | `<html lang>`, canonical URLs, `hreflang` alternates, Open Graph, Twitter cards, JSON-LD, and skip link |
 | `src/data/locales.ts` | Locale definitions (`en`, `id`), page registry, and `pagePath()` URL builder |
 | `src/data/copy.ts` | Shared interface and localized copy for navigation, hero, sections, showcases, and resource pages |
-| `src/data/site.ts` | Organization metadata, official links, social preview image, and contact email |
+| `src/data/site.ts` | Organization metadata, official links, and social preview image |
 | `src/data/core.ts` | 2026–2027 Core BDCA: 5 divisions, 13 members, English roles, and group photo imports |
 | `src/data/events.ts` | Sharing Session posters, attendance, and archive links |
 | `src/data/cipher.ts` | Caesar shift helper shared by the static render and the browser script |

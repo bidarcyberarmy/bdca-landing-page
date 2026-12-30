@@ -13,8 +13,5 @@ export const siteConfig = {
     events: "https://events.bidarcyberarmy.org",
     certificates: "https://cert.bidarcyberarmy.org/",
     bdcahoot: "https://github.com/alifaguslerian/BDCAHOOT-live"
-  },
-  contact: {
-    email: "contact@bidarcyberarmy.org"
   }
 };

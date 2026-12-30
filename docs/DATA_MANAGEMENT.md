@@ -24,4 +24,4 @@ Edit `src/data/achievements.ts` to add results. Provide `en` and `id` date label
 
 ## Site information
 
-Update `src/data/site.ts` for the organization name, localized description, contact email, official links, and social preview image. The canonical build origin comes from `site` in `astro.config.mjs`.
+Update `src/data/site.ts` for the organization name, localized description, official links, and social preview image. The canonical build origin comes from `site` in `astro.config.mjs`.
