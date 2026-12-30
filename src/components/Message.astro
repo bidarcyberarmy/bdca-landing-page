@@ -1,0 +1,35 @@
+---
+import { copy } from '../data/copy';
+import { siteConfig } from '../data/site';
+import { MESSAGE_KEY, shift } from '../data/cipher';
+import type { Locale } from '../data/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { message } = copy[Astro.props.locale];
+---
+
+<section id="message" class="message wrap" aria-labelledby="message-title">
+  <div class="heading">
+    <h2 id="message-title">{message.title}</h2>
+    <button type="button" data-reveal={message.reveal} data-lock={message.lock}>{message.reveal}</button>
+  </div>
+  <p class="code giant" aria-live="polite">
+    {message.lines.map((line) => <span data-line={line}>{shift(line, MESSAGE_KEY)}</span>)}
+  </p>
+  <p class="status">{message.status} <a class="inline-link" href={siteConfig.links.instagram}>{message.instagram}</a>.</p>
+</section>
+
+<style>
+  .message { display: grid; gap: clamp(1.75rem, 3vw, 3rem); padding-block: clamp(4rem, 7vw, 7.5rem); }
+  .heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2.5rem; }
+  h2 { font-size: clamp(1.375rem, 2.1vw, 2.125rem); line-height: 1.2; font-weight: 800; }
+  button { min-height: 52px; padding: .625rem 1.625rem; background: var(--navy); color: var(--white); font-size: 1.125rem; font-weight: 800; }
+  .code { font-size: clamp(2.125rem, 7.4vw, 9.125rem); line-height: .95; }
+  .code span { display: block; }
+  .status { max-width: 40rem; font-size: 1.1875rem; line-height: 1.5; font-weight: 500; }
+  @media (scripting: none) { button { display: none; } }
+  @media (max-width: 860px) { .code { font-size: 9.3vw; } }
+</style>

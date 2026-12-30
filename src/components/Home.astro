@@ -1,11 +1,11 @@
 ---
 import Hero from './Hero.astro';
-import About from './About.astro';
-import Programs from './Programs.astro';
-import Bdcahoot from './Bdcahoot.astro';
-import Certificates from './Certificates.astro';
-import Structure from './Structure.astro';
-import Community from './Community.astro';
+import Fields from './Fields.astro';
+import Events from './Events.astro';
+import Results from './Results.astro';
+import Works from './Works.astro';
+import Core from './Core.astro';
+import Message from './Message.astro';
 import type { Locale } from '../data/locales';
 
 interface Props {
@@ -17,10 +17,14 @@ const { locale } = Astro.props;
 
 <main id="main-content">
   <Hero {locale} />
-  <About {locale} />
-  <Programs {locale} />
-  <Bdcahoot {locale} />
-  <Certificates {locale} />
-  <Structure {locale} />
-  <Community {locale} />
+  <Fields {locale} />
+  <Events {locale} />
+  <Results {locale} />
+  <Works {locale} />
+  <Core {locale} />
+  <Message {locale} />
 </main>
+
+<script>
+  import '../scripts/home';
+</script>

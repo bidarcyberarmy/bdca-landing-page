@@ -1,0 +1,20 @@
+---
+import { copy } from '../data/copy';
+import type { Locale } from '../data/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { results } = copy[Astro.props.locale];
+---
+
+<section id="results" class="wrap">
+  <h2>{results.sentence.map((part) => typeof part === 'string' ? part : <mark>{part.mark}</mark>)}</h2>
+</section>
+
+<style>
+  section { padding-block: clamp(4rem, 8vw, 8.125rem) clamp(4rem, 7vw, 7.5rem); }
+  h2 { font-size: clamp(2.0625rem, 5.5vw, 6.75rem); font-stretch: 112%; font-weight: 900; line-height: 1.08; letter-spacing: -.025em; text-transform: uppercase; }
+  mark { display: inline-block; padding: .04em .14em; background: var(--navy); color: var(--white); line-height: .92; white-space: nowrap; }
+</style>

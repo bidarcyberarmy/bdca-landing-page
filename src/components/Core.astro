@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import { copy } from '../data/copy';
+import { coreGroups } from '../data/core';
+import type { Locale } from '../data/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { core } = copy[Astro.props.locale];
+---
+
+<section id="core" class="core on-navy" aria-labelledby="core-title">
+  <h2 class="giant" id="core-title">CORE BDCA</h2>
+  <div class="wrap groups">
+    {coreGroups.map(({ id, name, tagline, photo, members }) => (
+      <section class:list={['group', `count-${members.length}`]} aria-labelledby={`core-${id}`}>
+        <Image
+          src={photo}
+          alt={`${name}, ${core.leftToRight}: ${members.map(({ first, rest }) => `${first} ${rest}`).join(', ')}`}
+          widths={[380, 660, photo.width]}
+          sizes={members.length > 2 ? '(max-width: 860px) min(92vw, 560px), 46vw' : '(max-width: 860px) min(92vw, 560px), 30vw'}
+          quality={76}
+          loading="lazy"
+        />
+        <h3 lang="en" id={`core-${id}`}>{name}</h3>
+        <p lang="en">{tagline}</p>
+        <ul role="list" lang="en">
+          {members.map(({ first, rest, role }) => (
+            <li><span class="who"><strong>{first}</strong> {rest}</span><span>{role}</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  .core { padding-block: clamp(2.5rem, 3.4vw, 4.5rem) clamp(2.25rem, 2.8vw, 3.75rem); }
+  h2 { text-align: center; white-space: nowrap; font-size: 12.6vw; line-height: .8; letter-spacing: -.04em; }
+  .groups { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(1.75rem, 2.6vw, 3.25rem) clamp(1rem, 2vw, 2.25rem); margin-block-start: -4.4vw; }
+  .group { grid-column: span 2; text-align: center; }
+  .count-3, .count-4 { grid-column: span 3; }
+  img { width: 100%; height: auto; aspect-ratio: 990 / 537; object-fit: contain; object-position: bottom; mask-image: linear-gradient(#000 76%, transparent 99%); }
+  .count-3 img, .count-4 img { aspect-ratio: 1090 / 478; }
+  h3 { font-size: 1.5rem; line-height: 1.15; font-weight: 800; }
+  p { margin-block: .25rem 1rem; font-size: .9375rem; line-height: 1.35; color: var(--on-navy); text-wrap: balance; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem .625rem; }
+  .count-3 ul { grid-template-columns: 34fr 32fr 34fr; }
+  .count-4 ul { grid-template-columns: 22fr 24fr 25fr 29fr; }
+  li { display: grid; align-content: start; gap: .125rem; font-size: .9375rem; line-height: 1.3; color: var(--on-navy); }
+  li span { text-wrap: balance; }
+  .who { font-size: 1.125rem; line-height: 1.2; color: var(--white); }
+  strong { font-weight: 800; }
+  @media (max-width: 860px) {
+    h2 { font-size: 12.4vw; }
+    .groups { gap: 3rem 0; margin-block-start: -3vw; }
+    .group { grid-column: 1 / -1; width: min(35rem, 100%); margin-inline: auto; }
+    .count-4 ul { grid-template-columns: 1fr 1fr; }
+  }
+</style>

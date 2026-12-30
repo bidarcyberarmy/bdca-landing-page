@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 import { subWebs, portalCategories } from '../data/subwebs';
 import { copy } from '../data/copy';
 import type { Locale } from '../data/locales';
@@ -14,16 +15,14 @@ const { resources } = copy[locale];
 <ul class="resources" role="list">
   {subWebs.map((resource) => (
     <li>
+      <h2>{resource.title[locale]}</h2>
       <div>
-        <p class="eyebrow">{locale === 'id' ? portalCategories[resource.category] : resource.category}</p>
-        <h2>{resource.title[locale]}</h2>
+        <p class="meta">{locale === 'id' ? portalCategories[resource.category] : resource.category}</p>
         <p>{resource.description[locale]}</p>
+        {resource.status === 'online' ? (
+          <a class="arrow-link" href={resource.url}>{resources.open}<span class="sr-only"> {resource.title[locale]}</span> <Arrow /></a>
+        ) : <p class="meta">{resources[resource.status]}</p>}
       </div>
-      {resource.status === 'online' ? (
-        <a class="text-link" href={resource.url} rel="noopener noreferrer">
-          {resources.open} <span class="sr-only">{resource.title[locale]}</span><span aria-hidden="true">↗</span>
-        </a>
-      ) : <span class="resource-status">{resources[resource.status]}</span>}
     </li>
   ))}
 </ul>

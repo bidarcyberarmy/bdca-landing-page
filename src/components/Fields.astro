@@ -1,0 +1,45 @@
+---
+import { copy } from '../data/copy';
+import type { Locale } from '../data/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { about } = copy[Astro.props.locale];
+---
+
+<section id="about" class="about wrap" aria-labelledby="about-title">
+  <h2 class="section-title" id="about-title">{about.title}</h2>
+  <div class="fields" data-choices>
+    {about.fields.map(({ word, name, description, topics }, index) => (
+      <div class="field" data-choice data-open={index === 0 ? '' : undefined}>
+        <button class="giant" type="button" aria-expanded={index === 0 ? 'true' : 'false'} aria-controls={`field-${index}`}>{word}</button>
+        <div class="detail" id={`field-${index}`}>
+          <h3>{name}</h3>
+          <p>{description}</p>
+          <p class="topics">{topics}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .about { padding-block: clamp(4rem, 8vw, 8.125rem) clamp(3.5rem, 7vw, 6.875rem); }
+  h2 { max-width: 78rem; margin-block-end: clamp(2.5rem, 5vw, 5rem); }
+  .fields { border-block-end: var(--rule); }
+  .field { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: 0 3rem; min-height: max(13.6vw, 12.25rem); border-block-start: var(--rule); }
+  button { padding-block: .06em; font-size: clamp(2.875rem, 9.6vw, 11.875rem); line-height: .98; text-transform: uppercase; color: var(--faded); transition: color .2s; }
+  [data-open] button { color: var(--navy); }
+  .detail { display: none; gap: .625rem; padding-block: 1.25rem; font-size: 1.125rem; }
+  [data-open] .detail { display: grid; }
+  h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 800; }
+  .topics { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+  @media (scripting: none) { .detail { display: grid; } }
+  @media (max-width: 860px) {
+    .field { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    button { font-size: 15.4vw; }
+    .detail { padding-block: 0 1.625rem; }
+  }
+</style>

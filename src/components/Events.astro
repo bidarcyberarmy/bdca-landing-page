@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import { copy } from '../data/copy';
+import { sharingSessions, totalAttendance } from '../data/events';
+import { siteConfig } from '../data/site';
+import type { Locale } from '../data/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { events } = copy[locale];
+---
+
+<section id="events" class="events on-navy" aria-labelledby="events-title">
+  <div class="wrap heading">
+    <h2 class="section-title" id="events-title">{events.title.replace('{total}', String(totalAttendance))}</h2>
+    <a class="arrow-link" href={siteConfig.links.events}>{events.archive} <Arrow /></a>
+  </div>
+  <ul class="posters" role="list" data-choices>
+    {sharingSessions.map((session, index) => (
+      <li data-choice data-open={index === 0 ? '' : undefined}>
+        <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} aria-label={`${events.open} Sharing Session ${session.number}: ${session.title}`}>
+          <Image src={session.poster} alt="" widths={[360, 540, 819]} sizes="(max-width: 860px) min(78vw, 400px), 36vw" quality={72} loading="lazy" />
+        </button>
+        <a href={session.url}>
+          <span class="number giant">{session.attendance}<span class="sr-only"> {events.attendance}</span></span>
+          <span class="caption"><strong>{session.title}</strong><span>{session.date[locale]}</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .events { padding-block: clamp(3.5rem, 6vw, 6.25rem) clamp(3.5rem, 6vw, 6rem); }
+  .events :focus-visible { outline-color: var(--white); box-shadow: 0 0 0 3px var(--navy); }
+  .heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3.75rem; margin-block-end: clamp(2rem, 3.4vw, 3.5rem); }
+  h2 { max-width: 56rem; }
+  .posters { display: flex; gap: 6px; }
+  li { flex: 1 1 0; display: flex; flex-direction: column; gap: 1.125rem; transition: flex .45s cubic-bezier(.2, .8, .2, 1); }
+  li[data-open] { flex: 0 0 36vw; }
+  button { display: block; height: 45vw; overflow: hidden; }
+  img { width: auto; max-width: none; height: 100%; transform: translateX(-2%); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  [data-open] img { transform: none; }
+  li a { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding-inline-start: 1rem; }
+  li a:hover { text-decoration: none; }
+  li a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  .number { position: relative; font-size: clamp(3rem, 5.4vw, 5.75rem); line-height: .85; }
+  .caption { display: grid; gap: .1875rem; line-height: 1.4; font-size: 1rem; color: var(--on-navy); }
+  strong { font-size: 1.25rem; line-height: 1.2; font-weight: 800; color: var(--white); }
+  @media (max-width: 860px) {
+    .posters { gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); scroll-padding: var(--gutter); }
+    li, li[data-open] { flex: 0 0 min(78vw, 400px); scroll-snap-align: start; }
+    button { height: auto; }
+    img, [data-open] img { width: 100%; height: auto; transform: none; }
+    li a { flex-direction: row; align-items: center; padding-inline-start: 0; }
+  }
+</style>

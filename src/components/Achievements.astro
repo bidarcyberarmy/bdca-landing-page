@@ -13,13 +13,13 @@ const { locale } = Astro.props;
   {achievements.map((achievement) => (
     <li>
       <div>
-        <p class="eyebrow">{locale === 'id' ? achievementCategories[achievement.category] : achievement.category} · {achievement.date[locale]}</p>
         <h2>{achievement.title}</h2>
-        {achievement.description && <p>{achievement.description[locale]}</p>}
+        {achievement.rank && <p class="rank">{achievement.rank[locale]}</p>}
       </div>
-      <div class="resource-status">
-        {achievement.rank && <strong>{achievement.rank[locale]}</strong>}
-        {achievement.teamName && <p>{achievement.teamName}</p>}
+      <div>
+        <p class="meta">{locale === 'id' ? achievementCategories[achievement.category] : achievement.category}, {achievement.date[locale]}</p>
+        {achievement.description && <p>{achievement.description[locale]}</p>}
+        {achievement.teamName && <p class="meta">{achievement.teamName}</p>}
       </div>
     </li>
   ))}

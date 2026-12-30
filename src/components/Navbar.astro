@@ -11,82 +11,58 @@ const { locale, page } = Astro.props;
 const { nav } = copy[locale];
 const home = pagePath(locale);
 const languageNames = { en: 'English', id: 'Bahasa Indonesia' };
-const links: Array<{ href: string; label: string; external?: boolean }> = [
-  { href: `${home}#programs`, label: nav.programs },
-  { href: `${home}#members`, label: nav.people },
-  { href: `${home}#community`, label: nav.community },
-  { href: pagePath(locale, 'ecosystem'), label: nav.ecosystem },
-  { href: 'https://cert.bidarcyberarmy.org/', label: nav.certificates, external: true },
+const links = [
+  { href: `${home}#about`, label: nav.about },
+  { href: `${home}#events`, label: nav.events },
+  { href: `${home}#results`, label: nav.results },
+  { href: `${home}#works`, label: nav.works },
+  { href: `${home}#core`, label: nav.core },
 ];
 ---
 
-<header class="site-header">
-  <div class="wrap wrap-wide header-inner">
-    <a class="brand" href={home} aria-label={nav.home}>
-      <img src="/assets/bdca-emblem-48.webp" srcset="/assets/bdca-emblem-48.webp 1x, /assets/bdca-emblem-96.webp 2x" width="36" height="36" alt="" />
-      <span>BDCA</span>
-    </a>
-    <nav class="desktop-nav" aria-label={nav.main}>
-      {links.map(({ href, label, external }) => (
-        <a href={href} rel={external ? 'noopener noreferrer' : undefined}>
-          {label}{external && <> <span aria-hidden="true">↗</span></>}
-        </a>
-      ))}
+<header class="site-header wrap">
+  <a class="brand" href={home} aria-label={nav.home}>
+    <img src="/assets/bdca-emblem-48.webp" srcset="/assets/bdca-emblem-48.webp 1x, /assets/bdca-emblem-96.webp 2x" width="48" height="48" alt="" />
+    BDCA
+  </a>
+  <nav class="desktop-nav" aria-label={nav.main}>
+    {links.map(({ href, label }) => <a {href}>{label}</a>)}
+  </nav>
+  <nav class="languages" aria-label={nav.language}>
+    {locales.map((language) => (
+      <a
+        href={pagePath(language, page)}
+        lang={language}
+        hreflang={language}
+        title={languageNames[language]}
+        aria-current={language === locale ? 'page' : undefined}
+      >{language.toUpperCase()}</a>
+    ))}
+  </nav>
+  <details class="mobile-nav">
+    <summary>{nav.menu}</summary>
+    <nav aria-label={nav.mobile}>
+      {links.map(({ href, label }) => <a {href}>{label}</a>)}
     </nav>
-    <a class="button header-cta" href={`${home}#community`}>{nav.join} <span aria-hidden="true">↗</span></a>
-    <nav class="language-options" aria-label={nav.language}>
-      {locales.map((language) => (
-        <a
-          href={pagePath(language, page)}
-          lang={language}
-          hreflang={language}
-          aria-label={languageNames[language]}
-          title={languageNames[language]}
-          aria-current={language === locale ? 'page' : undefined}
-        >{language.toUpperCase()}</a>
-      ))}
-    </nav>
-    <details class="mobile-nav">
-      <summary>{nav.menu} <span aria-hidden="true">+</span></summary>
-      <nav aria-label={nav.mobile}>
-        {links.map(({ href, label, external }) => (
-          <a href={href} rel={external ? 'noopener noreferrer' : undefined}>
-            {label}{external && <> <span aria-hidden="true">↗</span></>}
-          </a>
-        ))}
-        <a href={`${home}#community`}>{nav.join} <span aria-hidden="true">↗</span></a>
-      </nav>
-    </details>
-  </div>
+  </details>
 </header>
 
 <style>
-  .site-header { position: relative; z-index: 2; background: transparent; }
-  .header-inner { min-height: var(--header-height); display: flex; align-items: center; gap: clamp(.75rem, 1.8vw, 2rem); }
-  .brand { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; font-weight: 700; font-size: 1.6rem; letter-spacing: -.065em; }
-  .desktop-nav { display: flex; align-items: center; gap: clamp(.95rem, 2vw, 2.2rem); margin-inline-start: auto; font-size: .9375rem; }
-  .desktop-nav a { color: #344056; padding-block: .75rem; white-space: nowrap; }
-  .desktop-nav a:hover, .mobile-nav a:hover { color: var(--accent); }
-  .header-cta { min-height: 44px; font-size: .875rem; white-space: nowrap; background: linear-gradient(110deg, var(--accent-bright), #0c285a); }
-  .header-cta:hover { background: var(--accent-deep); }
-  .language-options { display: flex; flex: none; }
-  .language-options a {
-    display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: .5rem;
-    font-size: .75rem; font-weight: 700; color: var(--muted);
-  }
-  .language-options a:hover, .language-options [aria-current] { color: var(--accent); background: #e2edfc; }
+  .site-header { position: relative; z-index: 3; display: flex; align-items: center; gap: clamp(.75rem, 2.4vw, 2.125rem); padding-block: .75rem; }
+  a { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand { gap: .375rem; margin-inline-start: -.25rem; margin-inline-end: auto; font-size: 1.5rem; font-weight: 900; font-stretch: 125%; }
+  .brand:hover { text-decoration: none; }
+  .desktop-nav { display: flex; gap: 1.875rem; font-size: 1rem; font-weight: 600; }
+  .languages { display: flex; font-size: 1rem; font-weight: 700; }
+  .languages a { justify-content: center; min-width: 44px; }
+  .languages [aria-current] { text-decoration: underline; text-underline-offset: 6px; }
   .mobile-nav { display: none; }
-  @media (max-width: 1040px) {
-    .header-inner { gap: .6rem; }
-    .brand { margin-inline-end: auto; }
-    .desktop-nav, .header-cta { display: none; }
+  summary { display: flex; align-items: center; min-height: 44px; font-weight: 800; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .mobile-nav nav { position: absolute; inset: calc(100% - .5rem) var(--gutter) auto auto; display: flex; flex-direction: column; width: 14.5rem; padding: .625rem 1.25rem; background: var(--white); border: var(--rule); font-weight: 600; }
+  @media (max-width: 860px) {
+    .desktop-nav { display: none; }
     .mobile-nav { display: block; }
-    .mobile-nav summary { display: flex; gap: .75rem; align-items: center; min-height: 44px; padding-inline: .8rem; border: 1px solid var(--line); border-radius: .5rem; cursor: pointer; font-size: .875rem; font-weight: 700; }
-    .mobile-nav summary::-webkit-details-marker { display: none; }
-    .mobile-nav[open] summary span { transform: rotate(45deg); }
-    .mobile-nav nav { position: absolute; inset: 100% var(--gutter) auto; display: grid; padding: .4rem .8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 0 0 .6rem .6rem; box-shadow: 0 .6rem 1.4rem #17263b0c; }
-    .mobile-nav a { display: flex; align-items: center; min-height: 44px; padding-inline: .5rem; }
-    .mobile-nav a + a { border-block-start: 1px solid var(--line); }
   }
 </style>
 
@@ -95,8 +71,8 @@ const links: Array<{ href: string; label: string; external?: boolean }> = [
   menu?.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
   });
-  menu?.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu.open) {
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
       menu.open = false;
       menu.querySelector('summary')?.focus();
     }

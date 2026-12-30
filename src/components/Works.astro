@@ -1,0 +1,39 @@
+---
+import Arrow from './Arrow.astro';
+import { copy } from '../data/copy';
+import { siteConfig } from '../data/site';
+import type { Locale } from '../data/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { works } = copy[Astro.props.locale];
+const items = [
+  { title: 'BDCAHOOT', text: works.quiz, link: works.quizLink, href: siteConfig.links.bdcahoot },
+  { title: works.certificatesTitle, text: works.certificates, link: works.certificatesLink, href: siteConfig.links.certificates },
+];
+---
+
+<section id="works" class="works" aria-label={copy[Astro.props.locale].nav.works}>
+  {items.map(({ title, text, link, href }) => (
+    <article>
+      <h2 class="giant">{title}</h2>
+      <p>{text}</p>
+      <a class="arrow-link" {href}>{link} <Arrow /></a>
+    </article>
+  ))}
+</section>
+
+<style>
+  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block-start: var(--rule); }
+  article { display: flex; flex-direction: column; align-items: flex-start; gap: 1.375rem; padding: clamp(2.75rem, 4.6vw, 5.25rem) var(--gutter); }
+  article + article { background: var(--ghost); }
+  h2 { font-size: clamp(2.125rem, 4.4vw, 6rem); line-height: .95; text-transform: uppercase; }
+  p { max-width: 37.5rem; font-size: 1.125rem; }
+  .arrow-link { margin-block-start: auto; }
+  @media (max-width: 860px) {
+    .works { grid-template-columns: minmax(0, 1fr); }
+    h2 { font-size: 9vw; }
+  }
+</style>
