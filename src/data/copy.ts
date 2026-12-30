@@ -35,7 +35,7 @@ const en = {
     open: 'Open the poster of', poster: 'Poster of', attendance: 'attendances',
   },
   results: {
-    sentence: ['Our teams reached the ', { mark: 'top 10' }, ' at Gemastik XVIII, the ', { mark: 'finals' }, ' at HackToday 2025, the ', { mark: 'top 15' }, ' at Cyber Jawara 2025, the ', { mark: 'finals' }, ' at FIND IT 2025, and the ', { mark: 'top 8' }, ' at National Cyber Week 2024.'] as Segment[],
+    sentence: ['Our team took ', { mark: '3rd place' }, ' nationally at NCS 2025, ', { mark: '3rd place' }, ' at Sriwijaya Cyber Security Competition 2026, and reached the ', { mark: 'final' }, ' of Techcomfest 2026.'] as Segment[],
   },
   works: {
     quiz: 'A live quiz for Sharing Sessions. The host opens a room and participants answer on their phones over the same Wi-Fi.',
@@ -58,7 +58,7 @@ const en = {
     },
     activities: {
       label: 'Activities & Achievements', title: 'BDCA’s competition record',
-      description: 'Explore Bina Darma Cyber Army’s activities and participation in national and international cybersecurity competitions.',
+      description: 'Explore Bina Darma Cyber Army’s activities and results in cybersecurity competitions.',
     },
   },
 };
@@ -96,7 +96,7 @@ const id: typeof en = {
     open: 'Buka poster', poster: 'Poster', attendance: 'kehadiran',
   },
   results: {
-    sentence: ['Tim kami ', { mark: '10 besar' }, ' di Gemastik XVIII, ', { mark: 'finalis' }, ' HackToday 2025, ', { mark: '15 besar' }, ' Cyber Jawara 2025, ', { mark: 'finalis' }, ' FIND IT 2025, dan ', { mark: '8 besar' }, ' National Cyber Week 2024.'],
+    sentence: ['Tim kami ', { mark: 'juara 3' }, ' nasional di NCS 2025, ', { mark: 'juara 3' }, ' di Sriwijaya Cyber Security Competition 2026, dan ', { mark: 'finalis' }, ' Techcomfest 2026.'],
   },
   works: {
     quiz: 'Kuis langsung untuk Sharing Session. Pemandu membuka room, peserta menjawab dari HP lewat Wi-Fi yang sama.',
@@ -119,7 +119,7 @@ const id: typeof en = {
     },
     activities: {
       label: 'Kegiatan & Prestasi', title: 'Rekam jejak kompetisi BDCA',
-      description: 'Jelajahi kegiatan dan partisipasi Bina Darma Cyber Army dalam kompetisi keamanan siber nasional dan internasional.',
+      description: 'Jelajahi kegiatan dan hasil Bina Darma Cyber Army di kompetisi keamanan siber.',
     },
   },
 };

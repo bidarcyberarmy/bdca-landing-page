@@ -20,7 +20,7 @@ Edit `src/data/subwebs.ts` to change a portal's title, description, category, or
 
 ## Competition record
 
-Edit `src/data/achievements.ts` to add results. Provide `en` and `id` date labels, keep official event and team names in their original spelling, and include localized `rank` and `description` fields where available.
+Edit `src/data/achievements.ts` to add results, and only add a result that BDCA has announced (each entry links its source in a comment). The homepage sentence is `results.sentence` in `src/data/copy.ts`. Provide `en` and `id` date labels, keep official event and team names in their original spelling, and include localized `rank` and `description` fields where available.
 
 ## Site information
 

@@ -8,7 +8,7 @@ Astro renders all three pages in both English and Indonesian at build time via a
 | --- | --- | --- | --- |
 | `/` | `/id/` | `Home.astro` | Cipher hero, About, Events, Results, Works, Core BDCA, and coded message |
 | `/ecosystem/` | `/id/ecosystem/` | `ResourcePage.astro` + `SubWebHub.astro` | Member showcase, certification portal, knowledge base, and internal VulnLab |
-| `/activities/` | `/id/activities/` | `ResourcePage.astro` + `Achievements.astro` | National and international CTF competition record |
+| `/activities/` | `/id/activities/` | `ResourcePage.astro` + `Achievements.astro` | Cybersecurity competition record |
 
 ## Source map
 

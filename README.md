@@ -81,7 +81,7 @@
 | --- | --- | --- |
 | `/` | `/id/` | Cipher hero, About, Events, Results, Works (BDCAHOOT and Certificates), Core BDCA, coded message |
 | `/ecosystem/` | `/id/ecosystem/` | Member showcase, certification verification, knowledge base, and VulnLab |
-| `/activities/` | `/id/activities/` | BDCA's national and international CTF competition record |
+| `/activities/` | `/id/activities/` | BDCA's cybersecurity competition record |
 
 ---
 
