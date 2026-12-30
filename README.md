@@ -79,7 +79,7 @@
 
 | Route (English) | Route (Indonesian) | Content |
 | --- | --- | --- |
-| `/` | `/id/` | Cipher hero, About, Events, Results, Works (BDCAHOOT and Certificates), Core BDCA, coded message |
+| `/` | `/id/` | Cipher hero, About, Events, Collaborations, Results, Works (BDCAHOOT and Certificates), Core BDCA, coded message |
 | `/ecosystem/` | `/id/ecosystem/` | Member showcase, certification verification, knowledge base, and VulnLab |
 | `/activities/` | `/id/activities/` | BDCA's cybersecurity competition record |
 
@@ -112,7 +112,7 @@ Verified with **Lighthouse v13.9.1** across all 6 static routes on both **Mobile
 │   └── assets/             # Brand logos and the social preview image
 └── src/
     ├── assets/             # Core photos, event posters & the Archivo font subset
-    ├── components/         # Navbar, Hero, Fields, Events, Results, Works, Core, Message, Footer, etc.
+    ├── components/         # Navbar, Hero, Fields, Events, Collaborations, Results, Works, Core, Message, Footer, etc.
     ├── data/               # Typed bilingual copy, Core roster, events, portals & achievements
     ├── layouts/            # Shared SEO, hreflang, Open Graph & JSON-LD layout
     ├── pages/              # Static catch-all route ([...path].astro)

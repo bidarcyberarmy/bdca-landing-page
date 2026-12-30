@@ -10,6 +10,10 @@ Edit `src/data/core.ts`. Each division has its title, tagline, group photo, and 
 
 Edit `src/data/events.ts`, newest first. Save the poster as WebP in `src/assets/events/`, import it, and add the title, date, attendance, and archive URL. The attendance total in the heading is calculated; the number word ("Five" / "Lima") is in `events.title` in `src/data/copy.ts`, so update it when an event is added.
 
+## Collaborations
+
+Edit `src/data/collaborations.ts`, newest first. Add the partner name, `fit` (letter size in vw so the name fills the navy band; long names need a smaller number), activity, date, description in both languages, and a link to BDCA's announcement.
+
 ## Homepage copy
 
 All other homepage text is in `src/data/copy.ts`, in both languages: navigation, hero, fields, results sentence, BDCAHOOT and Certificates, and the coded message. Links to the portals are in `src/data/site.ts`. The ecosystem list stays on `/ecosystem/`, not on the homepage.

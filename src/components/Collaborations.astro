@@ -1,0 +1,86 @@
+---
+import Arrow from './Arrow.astro';
+import { collaborations } from '../data/collaborations';
+import { copy } from '../data/copy';
+import { siteConfig } from '../data/site';
+import type { Locale } from '../data/locales';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { collaborations: text } = copy[locale];
+const open = (index: number) => (index === 0 ? '' : undefined);
+---
+
+<section id="collaborations" aria-labelledby="collaborations-title">
+  <div class="wrap head">
+    <div class="equation giant">
+      <h2 id="collaborations-title"><span class="sr-only">{text.title}: </span>BDCA</h2>
+      <button type="button" data-next aria-label={text.next}>
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.2 1.2 8.8 8.8M8.8 1.2 1.2 8.8" stroke="currentColor" stroke-width="2.9" /></svg>
+      </button>
+    </div>
+    <div class="invite">
+      <p>{text.invite}</p>
+      <a class="arrow-link" href={siteConfig.links.instagram}>{text.contact} <Arrow /></a>
+    </div>
+  </div>
+  <div class="wrap band on-navy">
+    {collaborations.map(({ partner, fit }, index) => (
+      <h3 class="giant" data-name={partner.toUpperCase()} aria-label={partner} data-open={open(index)} style={`--fit: ${fit}`}>{partner.toUpperCase()}</h3>
+    ))}
+  </div>
+  <div class="wrap body">
+    <div class="partners">
+      {collaborations.map(({ partner }, index) => (
+        <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}>{partner}</button>
+      ))}
+    </div>
+    <div class="panels" aria-live="polite">
+      {collaborations.map(({ partner, activity, date, description, url }, index) => (
+        <div data-panel data-open={open(index)}>
+          <p class="activity">{activity[locale]}, {date[locale]}</p>
+          <p>{description[locale]}</p>
+          <a class="arrow-link" href={url}>{text.post}<span class="sr-only"> BDCA x {partner}</span> <Arrow /></a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section { padding-block: clamp(3.5rem, 6vw, 6.25rem) clamp(3rem, 5vw, 5rem); border-block-end: var(--rule); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; }
+  .equation { display: flex; align-items: center; gap: .24em; font-size: clamp(3.375rem, 12.6vw, 15.625rem); line-height: .86; }
+  h2 { font: inherit; letter-spacing: inherit; }
+  [data-next] { flex: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  svg { width: .62em; height: .62em; }
+  .invite { max-width: 20.625rem; font-size: 1.125rem; }
+  .band { display: grid; align-items: center; height: 16.4vw; margin-block-start: clamp(1.25rem, 2.6vw, 2.75rem); overflow: hidden; }
+  h3 { grid-area: 1 / 1; font-size: calc(var(--fit) * 1vw); line-height: 1; white-space: nowrap; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem 4rem; padding-block-start: clamp(2rem, 3.4vw, 3.5rem); }
+  .partners { display: flex; flex-direction: column; align-items: flex-start; }
+  .partners button { min-height: 52px; font-size: clamp(1.5rem, 2.3vw, 2.375rem); line-height: 1.2; font-weight: 800; color: var(--muted); }
+  .partners [aria-pressed='true'] { color: var(--navy); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+  .panels { display: grid; }
+  [data-panel] { grid-area: 1 / 1; display: grid; justify-items: start; align-content: start; gap: .75rem; font-size: 1.125rem; }
+  [data-panel] p { max-width: 40rem; }
+  [data-panel] .activity { font-size: clamp(1.375rem, 2.2vw, 2.25rem); line-height: 1.2; font-weight: 800; }
+  h3:not([data-open]), [data-panel]:not([data-open]) { visibility: hidden; }
+  @media (max-width: 860px) {
+    .equation { font-size: 19vw; }
+    .invite { max-width: none; }
+    .band { height: 26vw; }
+    h3 { font-size: calc(var(--fit) * .965vw); }
+    .body { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (scripting: none) {
+    .partners { display: none; }
+    .band { height: auto; padding-block: 1.5rem; gap: .5rem; }
+    .body, .panels { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    h3, [data-panel] { grid-area: auto; }
+    h3:not([data-open]), [data-panel]:not([data-open]) { visibility: visible; }
+  }
+</style>

@@ -34,6 +34,10 @@ const en = {
     title: 'Five Sharing Sessions, {total} attendances', archive: 'See the archive',
     open: 'Open the poster of', poster: 'Poster of', attendance: 'attendances',
   },
+  collaborations: {
+    title: 'Collaborations', invite: 'Open to working with other campuses, organizations, and communities.',
+    contact: 'Talk to us on Instagram', next: 'Next partner', post: 'See the post',
+  },
   results: {
     sentence: ['Our team took ', { mark: '3rd place' }, ' nationally at NCS 2025, ', { mark: '3rd place' }, ' at Sriwijaya Cyber Security Competition 2026, and reached the ', { mark: 'final' }, ' of Techcomfest 2026.'] as Segment[],
   },
@@ -94,6 +98,10 @@ const id: typeof en = {
   events: {
     title: 'Lima Sharing Session, {total} kehadiran', archive: 'Lihat arsipnya',
     open: 'Buka poster', poster: 'Poster', attendance: 'kehadiran',
+  },
+  collaborations: {
+    title: 'Kolaborasi', invite: 'Terbuka untuk bekerja sama dengan kampus, organisasi, dan komunitas lain.',
+    contact: 'Hubungi lewat Instagram', next: 'Mitra berikutnya', post: 'Lihat postingannya',
   },
   results: {
     sentence: ['Tim kami ', { mark: 'juara 3' }, ' nasional di NCS 2025, ', { mark: 'juara 3' }, ' di Sriwijaya Cyber Security Competition 2026, dan ', { mark: 'finalis' }, ' Techcomfest 2026.'],

@@ -65,6 +65,44 @@ for (const list of document.querySelectorAll('[data-choices]')) {
   }
 }
 
+// Collaborations: the multiplication sign turns and the next partner's name solves itself.
+const collaborations = document.querySelector<HTMLElement>('#collaborations');
+const next = collaborations?.querySelector<HTMLElement>('[data-next]');
+
+if (collaborations && next) {
+  const names = [...collaborations.querySelectorAll<HTMLElement>('[data-name]')];
+  const panels = [...collaborations.querySelectorAll('[data-panel]')];
+  const buttons = [...collaborations.querySelectorAll('.partners button')];
+  let current = 0;
+  let turns = 0;
+  let timer = 0;
+
+  const select = (index: number) => {
+    if (index === current) return;
+    clearInterval(timer);
+    names[current].textContent = names[current].dataset.name ?? '';
+    current = index;
+    turns += 1;
+    next.style.transform = `rotate(${turns * 90}deg)`;
+    names.forEach((name, item) => name.toggleAttribute('data-open', item === index));
+    panels.forEach((panel, item) => panel.toggleAttribute('data-open', item === index));
+    buttons.forEach((button, item) => button.setAttribute('aria-pressed', String(item === index)));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const name = names[index];
+    const solved = name.dataset.name ?? '';
+    let key = 9;
+    name.textContent = shift(solved, key);
+    timer = window.setInterval(() => {
+      key -= 1;
+      name.textContent = shift(solved, key);
+      if (key === 0) clearInterval(timer);
+    }, 60);
+  };
+
+  next.addEventListener('click', () => select((current + 1) % names.length));
+  buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+}
+
 // Closing message, locked with the same cipher.
 const reveal = document.querySelector<HTMLButtonElement>('#message button');
 reveal?.addEventListener('click', () => {
